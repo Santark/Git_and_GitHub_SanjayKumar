@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask and MongoDB Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f4f7fb;
+        }
+        form, .panel {
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #00000012;
+        }
+        label { display: block; margin-top: 14px; }
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin-top: 6px;
+        }
+        button {
+            margin-top: 18px;
+            padding: 11px 18px;
+            background: #2457c5;
+            color: white;
+            border: 0;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .error {
+            color: #a40000;
+            background: #ffeaea;
+            padding: 12px;
+            border-radius: 5px;
+        }
+        a { color: #2457c5; }
+    </style>
+</head>
+<body>
+    <h1>Flask + MongoDB Atlas</h1>
+    <p>Submit the form to save your data in MongoDB Atlas.</p>
+
+    {% if error %}
+        <div class="error" role="alert">
+            <strong>Error:</strong> {{ error }}
+        </div>
+    {% endif %}
+
+    <form action="{{ url_for('submit') }}" method="POST">
+        <label for="name">Name</label>
+        <input id="name" name="name" required
+               value="{{ name|default('', true) }}">
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required
+               value="{{ email|default('', true) }}">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4"
+                  required>{{ message|default('', true) }}</textarea>
+
+        <button type="submit">Submit Data</button>
+    </form>
+
+    <div class="panel" style="margin-top: 20px;">
+        <h2>JSON API</h2>
+        <p>Test the backend list at <a href="/api">/api</a>.</p>
+    </div>
+</body>
+</html>
