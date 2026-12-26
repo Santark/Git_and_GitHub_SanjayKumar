@@ -1,14 +1,18 @@
 [
     {
         "name": "Rahul",
-        "role": "Java Developer"
+        "role": "Senior Developer"
     },
     {
         "name": "Priya",
-        "role": "AWS Engineer"
+        "role": "Cloud DevOps Engineer"
     },
     {
         "name": "Amit",
-        "role": "Python Developer"
+        "role": "Python Backend Developer"
+    },
+    {
+        "name": "Sanjay",
+        "role": "DevSecOps Engineer"
     }
 ]
