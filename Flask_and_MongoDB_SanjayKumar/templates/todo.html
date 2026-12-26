@@ -1,0 +1,86 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f4f7fb;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #00000012;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+        }
+
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 11px 18px;
+            background: #2457c5;
+            color: white;
+            border: 0;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #2457c5;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>To-Do Application</h1>
+        <p>Add your task details below.</p>
+
+        <form>
+            <label for="itemName">Item Name</label>
+            <input
+                type="text"
+                id="itemName"
+                name="itemName"
+                placeholder="Enter item name"
+                required
+            >
+
+            <label for="itemDescription">Item Description</label>
+            <textarea
+                id="itemDescription"
+                name="itemDescription"
+                rows="4"
+                placeholder="Enter item description"
+                required
+            ></textarea>
+
+            <button type="submit">Add Item</button>
+        </form>
+
+        <p><a href="/">Back to Home</a></p>
+    </div>
+</body>
+</html>
+```

@@ -18,14 +18,16 @@ MONGO_URI = os.getenv("MONGO_URI", "")
 MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "flask_assignment")
 MONGO_COLLECTION = os.getenv("MONGO_COLLECTION", "submissions")
 
-mongo_client = None
-if MONGO_URI:
-    mongo_client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
-
 
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+# To-Do frontend page
+@app.route("/todo")
+def todo():
+    return render_template("todo.html")
 
 
 @app.route("/api", methods=["GET"])
@@ -57,7 +59,6 @@ def submit():
     email = request.form.get("email", "").strip()
     message = request.form.get("message", "").strip()
 
-    # Validate input before attempting the database operation.
     if not name or not email or not message:
         return render_template(
             "index.html",
@@ -67,7 +68,7 @@ def submit():
             message=message,
         ), 400
 
-    if not mongo_client:
+    if not MONGO_URI:
         return render_template(
             "index.html",
             error="MongoDB is not configured. Check your .env file.",
@@ -77,13 +78,19 @@ def submit():
         ), 500
 
     try:
-        collection = mongo_client[MONGO_DB_NAME][MONGO_COLLECTION]
+        # Connect only when the form is submitted
+        with MongoClient(
+            MONGO_URI,
+            serverSelectionTimeoutMS=5000
+        ) as mongo_client:
 
-        collection.insert_one({
-            "name": name,
-            "email": email,
-            "message": message,
-        })
+            collection = mongo_client[MONGO_DB_NAME][MONGO_COLLECTION]
+
+            collection.insert_one({
+                "name": name,
+                "email": email,
+                "message": message,
+            })
 
         return redirect(url_for("success"))
 
